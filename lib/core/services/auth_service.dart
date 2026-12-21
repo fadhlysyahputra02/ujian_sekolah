@@ -289,17 +289,16 @@ class AuthService extends ChangeNotifier {
     }
   }
 
-  /// Sign in helper that maps "sadmin" to "sadmin@sesicermat.com"
-  Future<UserCredential> signIn(String usernameOrEmail, String password) async {
+  /// Sign in dengan email + password apa adanya.
+  ///
+  /// Role pengguna tidak ditentukan dari email, melainkan dari custom claim
+  /// pada token atau dokumen users/{uid} (lihat _onAuthStateChanged).
+  Future<UserCredential> signIn(String email, String password) async {
     _sessionTerminatedReason = null;
     _establishedSessionId = null;
     _isManualSignOut = false;
-    String email = usernameOrEmail.trim();
-    if (email.toLowerCase() == 'sadmin') {
-      email = 'sadmin@sesicermat.com';
-    }
     return await _auth.signInWithEmailAndPassword(
-      email: email,
+      email: email.trim(),
       password: password,
     );
   }
