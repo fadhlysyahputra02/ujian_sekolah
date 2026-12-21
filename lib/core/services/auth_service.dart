@@ -80,10 +80,6 @@ class AuthService extends ChangeNotifier {
       _role = tokenResult.claims?['role'] as String?;
       _schoolId = tokenResult.claims?['schoolId'] as String?;
 
-      // Fallback manual testing untuk mempermudah pembuatan akun manual
-      if (user.email == 'sadmin@sesicermat.com') {
-        _role = 'super_admin';
-      }
 
       if (_role == 'super_admin') {
         _isSchoolDisabled = false;

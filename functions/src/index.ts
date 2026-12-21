@@ -2674,6 +2674,13 @@ export const updateSchoolQuota = functions.https.onCall(async (request) => {
     );
   }
 
+  if (!isSuperAdmin) {
+    throw new functions.https.HttpsError(
+      'permission-denied',
+      'Hanya Super Admin yang dapat mengubah kuota sekolah.'
+    );
+  }
+
   const { schoolId, maxStudentQuota, maxTeacherQuota } = request.data || {};
   if (!schoolId) {
     throw new functions.https.HttpsError('invalid-argument', 'ID sekolah wajib diisi.');
@@ -2712,11 +2719,6 @@ export const updateSchoolQuota = functions.https.onCall(async (request) => {
     }
   }
 
-  try {
-    if (request.auth.token.role !== 'super_admin') {
-      await admin.auth().setCustomUserClaims(request.auth.uid, { role: 'super_admin' });
-    }
-  } catch (_) {}
 
   const msg = deactivatedCount > 0
     ? `Kuota sekolah berhasil diperbarui. ${deactivatedCount} siswa yang melebihi kuota otomatis ditandai Non-Aktif.`
